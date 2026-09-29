@@ -104,28 +104,35 @@ for (let i = 0, len = unavailableLinks.length; i < len; i++) {
   var btn = document.querySelector("[data-theme-toggle]");
   if (!btn) return;
   var root = document.documentElement;
-  var logoDark = document.getElementById("logo-dark");
+  var logoDark = document.querySelector(".logo-dark");
   var logoLight = document.querySelector(".logo-light");
-  btn.addEventListener("click", function () {
-    if (root.hasAttribute("data-theme")) {
-      root.removeAttribute("data-theme");
-      localStorage.setItem("theme", "dark");
-      if (logoDark) logoDark.style.display = "block";
-      if (logoLight) logoLight.style.display = "none";
-    } else {
+  var logoDrawerDark = document.querySelector(".logo-drawer-dark");
+  var logoDrawerLight = document.querySelector(".logo-drawer-light");
+
+  function applyTheme(isLight) {
+    if (isLight) {
       root.setAttribute("data-theme", "light");
       localStorage.setItem("theme", "light");
       if (logoDark) logoDark.style.display = "none";
       if (logoLight) logoLight.style.display = "block";
+      if (logoDrawerDark) logoDrawerDark.style.display = "none";
+      if (logoDrawerLight) logoDrawerLight.style.display = "block";
+    } else {
+      root.removeAttribute("data-theme");
+      localStorage.setItem("theme", "dark");
+      if (logoDark) logoDark.style.display = "block";
+      if (logoLight) logoLight.style.display = "none";
+      if (logoDrawerDark) logoDrawerDark.style.display = "block";
+      if (logoDrawerLight) logoDrawerLight.style.display = "none";
     }
-  });
-  // Set initial display based on localStorage
-  if (localStorage.getItem("theme") === "light") {
-    root.setAttribute("data-theme", "light");
-    if (logoDark) logoDark.style.display = "none";
-    if (logoLight) logoLight.style.display = "block";
-  } else {
-    if (logoDark) logoDark.style.display = "block";
-    if (logoLight) logoLight.style.display = "none";
   }
+
+  btn.addEventListener("click", function () {
+    var isCurrentlyLight = root.hasAttribute("data-theme");
+    applyTheme(!isCurrentlyLight);
+  });
+
+  // Set initial display based on localStorage
+  var savedTheme = localStorage.getItem("theme");
+  applyTheme(savedTheme === "light");
 })();

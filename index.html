@@ -54,23 +54,22 @@
   <header class="header" data-header>
     <div class="container">
 
-      <a href="#" class="logo">
-        <img src="./assets/images/logo-dark.svg" width="124" height="32" alt="Aarya home" id="logo-dark">
+      <a href="#" class="logo logo-dark">
+        <img src="./assets/images/logo-dark.svg" width="124" height="32" alt="Aarya home">
       </a>
 
-      <a href="#" class="logo logo-light" style="display: none;">
+      <a href="#" class="logo logo-light">
         <img src="./assets/images/logo-light.svg" width="124" height="32" alt="Aarya home">
       </a>
-
-      <button class="theme-btn" data-theme-toggle aria-label="Switch between light and dark theme">
-        <ion-icon name="sunny-outline" class="ic-sun"></ion-icon>
-        <ion-icon name="moon-outline" class="ic-moon"></ion-icon>
-      </button>
 
       <nav class="navbar" data-navbar>
 
         <div class="navbar-top">
-          <a href="#" class="logo">
+          <a href="#" class="logo logo-drawer-dark">
+            <img src="./assets/images/logo-dark.svg" width="124" height="32" alt="Aarya home">
+          </a>
+
+          <a href="#" class="logo logo-drawer-light" style="display: none;">
             <img src="./assets/images/logo-light.svg" width="124" height="32" alt="Aarya home">
           </a>
 
@@ -82,7 +81,7 @@
         <ul class="navbar-list">
 
           <li>
-            <a href="#" class="navbar-link">Home</a>
+            <a href="#home" class="navbar-link">Home</a>
           </li>
 
           <li>
@@ -91,10 +90,6 @@
 
           <li>
             <a href="#project" class="navbar-link">Projects</a>
-          </li>
-
-          <li>
-            <a href="#" class="navbar-link">Blog</a>
           </li>
 
           <li>
@@ -145,9 +140,19 @@
 
       </nav>
 
-      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
-        <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
-      </button>
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch between light and dark theme">
+          <span class="theme-toggle-track">
+            <ion-icon name="sunny-outline" class="theme-toggle-icon ic-sun"></ion-icon>
+            <ion-icon name="moon-outline" class="theme-toggle-icon ic-moon"></ion-icon>
+            <span class="theme-toggle-thumb"></span>
+          </span>
+        </button>
+
+        <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+          <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
 
       <div class="overlay" data-nav-toggler data-overlay></div>
 
@@ -165,7 +170,7 @@
         - #HERO
       -->
 
-      <section class="section hero" aria-label="home">
+      <section class="section hero" aria-label="home" id="home">
         <div class="container">
 
           <figure class="hero-banner">
@@ -188,9 +193,9 @@
             </p>
 
             <div class="btn-wrapper" data-reveal="top" data-reveal-delay="1s">
-              <a href="#" class="btn btn-primary">See My Works</a>
+              <a href="#project" class="btn btn-primary">See My Works</a>
 
-              <a href="#" class="btn btn-secondary">Contact Me</a>
+              <a href="#contact" class="btn btn-secondary">Contact Me</a>
             </div>
 
           </div>
@@ -379,7 +384,7 @@
               </p>
             </div>
 
-            <a href="#" class="btn btn-secondary">See All Projects</a>
+            <a href="#project" class="btn btn-secondary">See All Projects</a>
 
           </div>
 
@@ -617,24 +622,6 @@
 
 
   <div id="toast" class="toast" role="status" aria-live="polite">Hey, sorry btw we are not available on that platform yet!</div>
-
-  <script>
-    /* theme switcher flip */
-    (function () {
-      var btn = document.querySelector("[data-theme-toggle]");
-      if (!btn) return;
-      btn.addEventListener("click", function () {
-        var root = document.documentElement;
-        if (root.hasAttribute("data-theme")) {
-          root.removeAttribute("data-theme");
-          localStorage.setItem("theme", "dark");
-        } else {
-          root.setAttribute("data-theme", "light");
-          localStorage.setItem("theme", "light");
-        }
-      });
-    })();
-  </script>
 
   <!-- 
     - custom js link

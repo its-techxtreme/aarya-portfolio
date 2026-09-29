@@ -82,6 +82,12 @@
   --overlay-backdrop: hsla(216, 14%, 14%, 0.8);
   --overlay-hover: hsla(0, 0%, 100%, 0.12);
 
+  /* logo visibility */
+  .logo-dark { display: none !important; }
+  .logo-light { display: block !important; }
+  .logo-drawer-dark { display: none !important; }
+  .logo-drawer-light { display: block !important; }
+
   /**
    * navbar light mode
    */
@@ -117,31 +123,12 @@
 
   .social-link:is(:hover, :focus-visible) { color: var(--accent-rose); transform: translateY(0); }
 }
-  --canvas: hsla(0, 0%, 100%, 1);
-  --surface: hsla(220, 20%, 97%, 1);
-  --surface-raised: hsla(345, 57%, 97%, 1);
-  --surface-highlight: hsla(216, 14%, 14%, 0.06);
-  --drawer: hsla(216, 14%, 14%, 1);
 
-  --text-primary: hsla(216, 14%, 14%, 1);
-  --text-secondary: hsla(219, 22%, 26%, 1);
-  --text-muted: hsla(220, 12%, 43%, 1);
-  --text-placeholder: hsla(219, 10%, 62%, 1);
-
-  --accent-rose: hsla(344, 53%, 62%, 1);
-  --accent-rose-dim: hsla(344, 53%, 52%, 1);
-  --accent-burgundy: hsla(344, 53%, 62%, 1);
-  --accent-burgundy-deep: hsla(344, 53%, 52%, 1);
-
-  --border-subtle: hsla(222, 23%, 71%, 0.2);
-  --border-focus: hsla(344, 53%, 62%, 1);
-
-  --shadow-1: 0 0 20px hsla(216, 14%, 14%, 0.05);
-  --shadow-2: 0 4px 28px hsla(216, 14%, 14%, 0.07);
-
-  --overlay-backdrop: hsla(216, 14%, 14%, 0.8);
-  --overlay-hover: hsla(0, 0%, 100%, 0.12);
-}
+/* logo visibility default (dark theme) */
+.logo-dark { display: block; }
+.logo-light { display: none; }
+.logo-drawer-dark { display: block; }
+.logo-drawer-light { display: none; }
 
 /* legacy aliases for any missed refs */
 :root {
@@ -397,6 +384,14 @@ body.nav-active { overflow: hidden; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .nav-open-btn {
@@ -862,6 +857,10 @@ textarea.input-field {
     margin-inline: auto;
   }
 
+  .header-actions {
+    margin-left: 24px;
+  }
+
   .navbar-link {
     color: var(--text-secondary);
     transition: var(--transition-1);
@@ -1038,41 +1037,69 @@ textarea.input-field {
 
 
 /*-----------------------------------*\
-  #THEME BUTTON
+  #THEME TOGGLE SWITCH
 \*-----------------------------------*/
 
-.theme-btn {
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 8px;
-  transition: var(--transition-1);
-  margin-left: 12px;
+  padding: 4px;
+  flex-shrink: 0;
 }
 
-.theme-btn:hover,
-.theme-btn:focus-visible {
-  background-color: var(--surface);
-  border-radius: var(--radius-circle);
+.theme-toggle-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 56px;
+  height: 28px;
+  background-color: var(--surface-highlight);
+  border-radius: 14px;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.3s ease;
 }
 
-.theme-btn .ic-sun,
-.theme-btn .ic-moon {
+.theme-toggle-icon {
+  position: relative;
+  z-index: 2;
   width: 24px;
   height: 24px;
-  stroke: var(--text-primary);
-  fill: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
 }
 
-/* light theme overrides */
-[data-theme="light"] .theme-btn .ic-sun {
-  stroke: var(--text-secondary);
-  fill: var(--text-secondary);
+.theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  background-color: var(--accent-burgundy);
+  border-radius: 50%;
+  transition: left 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  z-index: 1;
 }
 
-[data-theme="light"] .theme-btn .ic-moon {
-  display: none;
-}
+/* dark mode (default) - thumb on the right (moon side) */
+.theme-toggle .ic-sun { color: var(--text-muted); }
+.theme-toggle .ic-moon { color: #fff; }
+.theme-toggle-thumb { left: calc(100% - 26px); }
+
+/* light mode - thumb on the left (sun side) */
+[data-theme="light"] .theme-toggle-thumb { left: 2px; }
+[data-theme="light"] .theme-toggle .ic-sun { color: #fff; }
+[data-theme="light"] .theme-toggle .ic-moon { color: var(--text-muted); }
 
 /* toast popup for socials we are not on yet */
 .toast {
