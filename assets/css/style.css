@@ -81,6 +81,66 @@
 
   --overlay-backdrop: hsla(216, 14%, 14%, 0.8);
   --overlay-hover: hsla(0, 0%, 100%, 0.12);
+
+  /**
+   * navbar light mode
+   */
+  .navbar {
+    background-color: hsla(0, 0%, 100%, 0.95);
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .navbar.active {
+    transform: translateX(300px);
+  }
+
+  .navbar-list {
+    --fs-7: 1.5rem;
+  }
+
+  .navbar-link {
+    color: var(--text-secondary);
+  }
+
+  .navbar-link:is(:hover, :focus-visible) { color: var(--accent-rose); }
+
+  .contact-link { color: var(--text-secondary); }
+
+  .contact-link:is(:hover, :focus-visible) { color: var(--accent-rose); }
+
+  .social-list { gap: 16px; }
+
+  .social-link {
+    color: var(--text-secondary);
+    font-size: 1.8rem;
+  }
+
+  .social-link:is(:hover, :focus-visible) { color: var(--accent-rose); transform: translateY(0); }
+}
+  --canvas: hsla(0, 0%, 100%, 1);
+  --surface: hsla(220, 20%, 97%, 1);
+  --surface-raised: hsla(345, 57%, 97%, 1);
+  --surface-highlight: hsla(216, 14%, 14%, 0.06);
+  --drawer: hsla(216, 14%, 14%, 1);
+
+  --text-primary: hsla(216, 14%, 14%, 1);
+  --text-secondary: hsla(219, 22%, 26%, 1);
+  --text-muted: hsla(220, 12%, 43%, 1);
+  --text-placeholder: hsla(219, 10%, 62%, 1);
+
+  --accent-rose: hsla(344, 53%, 62%, 1);
+  --accent-rose-dim: hsla(344, 53%, 52%, 1);
+  --accent-burgundy: hsla(344, 53%, 62%, 1);
+  --accent-burgundy-deep: hsla(344, 53%, 52%, 1);
+
+  --border-subtle: hsla(222, 23%, 71%, 0.2);
+  --border-focus: hsla(344, 53%, 62%, 1);
+
+  --shadow-1: 0 0 20px hsla(216, 14%, 14%, 0.05);
+  --shadow-2: 0 4px 28px hsla(216, 14%, 14%, 0.07);
+
+  --overlay-backdrop: hsla(216, 14%, 14%, 0.8);
+  --overlay-hover: hsla(0, 0%, 100%, 0.12);
 }
 
 /* legacy aliases for any missed refs */
@@ -976,6 +1036,43 @@ textarea.input-field {
 
 }
 
+
+/*-----------------------------------*\
+  #THEME BUTTON
+\*-----------------------------------*/
+
+.theme-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  transition: var(--transition-1);
+  margin-left: 12px;
+}
+
+.theme-btn:hover,
+.theme-btn:focus-visible {
+  background-color: var(--surface);
+  border-radius: var(--radius-circle);
+}
+
+.theme-btn .ic-sun,
+.theme-btn .ic-moon {
+  width: 24px;
+  height: 24px;
+  stroke: var(--text-primary);
+  fill: var(--text-primary);
+}
+
+/* light theme overrides */
+[data-theme="light"] .theme-btn .ic-sun {
+  stroke: var(--text-secondary);
+  fill: var(--text-secondary);
+}
+
+[data-theme="light"] .theme-btn .ic-moon {
+  display: none;
+}
 
 /* toast popup for socials we are not on yet */
 .toast {
