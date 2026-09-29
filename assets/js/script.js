@@ -70,3 +70,31 @@ for (let i = 0, len = revealDelayElements.length; i < len; i++) {
 
 window.addEventListener("scroll", reveal);
 window.addEventListener("load", reveal);
+
+
+
+/**
+ * SOCIAL ICONS NOT AVAILABLE YET
+ * unlinked socials show a little popup instead of opening a broken link
+ */
+
+const toast = document.getElementById("toast");
+let toastTimer = null;
+
+const showToast = function () {
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    toast.classList.remove("show");
+  }, 3000);
+}
+
+const unavailableLinks = document.querySelectorAll("[data-unavailable]");
+
+for (let i = 0, len = unavailableLinks.length; i < len; i++) {
+  unavailableLinks[i].addEventListener("click", function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast();
+  });
+}
