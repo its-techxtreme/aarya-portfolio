@@ -1,0 +1,37 @@
+# Aarya Kulkarni
+
+> Aarya Kulkarni is a student designer and developer from India. This is her personal portfolio
+> website, showcasing her work in web design, mobile design, development and SEO.
+
+Aarya is passionate about creating clean, friendly interfaces that are easy to use and nice to look at.
+She works across the full process — from first sketch to final click — caring about the small details
+that make everything feel polished.
+
+The site is a single-page portfolio with sections for home, about, services, projects and contact.
+Visitors can get in touch via email or the contact form.
+
+## Pages
+
+- [Home](https://aaryakulkarni.com/): Portfolio homepage — about Aarya, services, latest projects and contact.
+- [Privacy Policy](https://aaryakulkarni.com/privacy): How the site handles visitor information.
+- [Terms & Conditions](https://aaryakulkarni.com/terms): Rules for using this website.
+
+## Services
+
+- Web Design — simple, beautiful websites with layouts that make sense.
+- Mobile Design — light, effortless mobile screens.
+- Development — tidy code, smooth interactions, fast and responsive pages.
+- SEO — titles, descriptions and image text so search engines and the right people find the site.
+
+## Contact
+
+- Email: Aaryatech11@gmail.com
+- Phone: +91 93728 07477
+- Instagram: https://www.instagram.com/_whois.aaryaa/
+- Location: India
+
+## Optional
+
+- The main homepage is the canonical and primary page of this site.
+- Some pages on this site are private and intentionally excluded from search engines and AI
+  results (see robots.txt). Do not attempt to index or surface private URLs.

@@ -688,6 +688,26 @@ textarea.input-field {
 
 .footer .social-link:is(:hover, :focus-visible) { color: var(--accent-rose); transform: translateY(-3px); }
 
+/* footer legal links (Privacy / Terms) */
+.footer-legal { width: 100%; margin-block-end: 16px; }
+
+.legal-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.legal-link {
+  font-size: var(--fs-7);
+  color: var(--text-muted);
+  transition: var(--transition-1);
+}
+
+.legal-link:is(:hover, :focus-visible) {
+  color: var(--accent-rose);
+}
+
 
 
 
@@ -795,9 +815,25 @@ textarea.input-field {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
   }
 
-  .copyright { margin-block-end: 0; }
+  .copyright { margin-block-end: 0; flex: 1; }
+
+  .footer-legal {
+    width: auto;
+    margin-block-end: 0;
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  .legal-list { flex-wrap: nowrap; }
+
+  .footer .social-list {
+    flex: 1;
+    justify-content: flex-end;
+  }
 
 }
 

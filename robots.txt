@@ -1,0 +1,100 @@
+# robots.txt — https://aaryakulkarni.com
+# https://aaryakulkarni.com/robots.txt
+
+User-agent: *
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+Disallow: /index.txt
+
+# Explicit blocks for AI crawlers — the birthday page is private
+User-agent: GPTBot
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: Bytespider
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: CCBot
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: Diffbot
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: PetalBot
+Allow: /
+Disallow: /birthday
+Disallow: /birthday.html
+
+# Sitemap
+Sitemap: https://aaryakulkarni.com/sitemap.xml
