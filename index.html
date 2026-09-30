@@ -622,17 +622,24 @@
 
             </div>
 
-            <form action="" class="contact-form" data-reveal="right">
+            <form action="https://api.web3forms.com/submit" method="POST" class="contact-form"
+              data-reveal="right">
+
+              <input type="hidden" name="access_key" value="900fbde9-a8bd-45d2-9bf7-aea88b782ad4">
+              <input type="hidden" name="subject" value="New message from aaryakulkarni.com">
+              <input type="checkbox" name="botcheck" class="input-honey" tabindex="-1" aria-hidden="true">
 
               <div class="input-wrapper">
                 <input type="text" name="name" placeholder="Name *" required class="input-field">
 
-                <input type="email" name="email_address" placeholder="Email *" required class="input-field">
+                <input type="email" name="email" placeholder="Email *" required class="input-field">
               </div>
 
               <textarea name="message" placeholder="Message *" required class="input-field"></textarea>
 
               <button type="submit" class="btn btn-secondary">Send message</button>
+
+              <p class="form-status" role="status" aria-live="polite"></p>
 
             </form>
 
